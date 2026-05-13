@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>The Atelier Program — برنامج الأتيليه 🇶🇦</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C9A84C;--gold-d:#8B6914;--gold-l:#F5E9C8;--gold-ll:#FBF4E3;
+  --ink:#1C1814;--ink2:#3D3530;--muted:#7A6E65;
+  --div:#E8D5A3;--cream:#FAF7F0;--wh:#fff;
+  --p1bg:#EEF2FF;--p1fg:#3730A3;--p2bg:#FDF2F8;--p2fg:#831843;
+  --p3bg:#FFF7ED;--p3fg:#9A3412;--p4bg:#ECFDF5;--p4fg:#065F46;
+  --r:14px;--rm:10px;--rs:6px;
+  --sh:0 1px 4px rgba(0,0,0,.07),0 4px 18px rgba(0,0,0,.05);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh}
+
+nav{position:fixed;top:0;right:0;left:0;z-index:100;background:rgba(28,24,20,.97);backdrop-filter:blur(8px);border-bottom:.5px solid rgba(201,168,76,.2)}
+.navi{max-width:1100px;margin:0 auto;padding:.6rem 1.25rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.nlogo{font-family:'Playfair Display',serif;font-style:italic;font-size:17px;color:var(--gold);flex:1}
+.ntabs{display:flex;gap:3px;flex-wrap:wrap}
+.nt{padding:5px 12px;border:none;background:transparent;font-family:'Tajawal',sans-serif;font-size:12px;color:rgba(255,255,255,.55);cursor:pointer;border-radius:5px;transition:all .2s;white-space:nowrap}
+.nt.on,.nt:hover{background:rgba(201,168,76,.15);color:var(--gold)}
+.ppill{background:rgba(201,168,76,.15);border:.5px solid rgba(201,168,76,.3);border-radius:20px;padding:4px 12px;font-size:11px;color:var(--gold);cursor:pointer;white-space:nowrap}
+
+.pg{display:none;padding-top:65px;min-height:100vh}.pg.on{display:block}
+.pi{max-width:880px;margin:0 auto;padding:1.75rem 1.25rem 4rem}
+
+.hero{background:linear-gradient(145deg,#1C1814,#2E2318 60%,#3D2E1A);border-radius:var(--r);padding:2.25rem 1.75rem;margin-bottom:1.25rem;border:.5px solid rgba(201,168,76,.25);overflow:hidden;position:relative}
+.hero::before{content:'';position:absolute;top:-40px;left:-40px;width:160px;height:160px;border-radius:50%;border:1px solid rgba(201,168,76,.07)}
+.hbadge{font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;font-weight:700;margin-bottom:.5rem}
+.hero h1{font-family:'Playfair Display',serif;font-style:italic;font-size:27px;color:#FAF7F0;line-height:1.2;margin-bottom:.35rem}
+.hsub{font-size:12.5px;color:rgba(250,247,240,.5);line-height:1.6}
+.hstats{display:flex;gap:2rem;margin-top:1.25rem;padding-top:1.1rem;border-top:.5px solid rgba(201,168,76,.2)}
+.stn{font-size:22px;font-weight:900;color:var(--gold)}.stl{font-size:10px;color:rgba(250,247,240,.4);margin-top:1px}
+
+.op{background:var(--wh);border:.5px solid var(--div);border-radius:var(--r);padding:1.1rem 1.3rem;margin-bottom:1.1rem;box-shadow:var(--sh)}
+.ophd{display:flex;align-items:center;justify-content:space-between;margin-bottom:.65rem}
+.opt{font-size:14px;font-weight:700}.opp{font-size:21px;font-weight:900;color:var(--gold)}
+.pbo{height:7px;background:rgba(0,0,0,.06);border-radius:4px;overflow:hidden;margin-bottom:.4rem}
+.pbi{height:100%;background:linear-gradient(90deg,var(--gold-d),var(--gold));border-radius:4px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.pd{font-size:11px;color:var(--muted)}
+.skbars{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:.875rem}
+.skrow{display:flex;flex-direction:column;gap:2px}.sknm{font-size:11px;color:var(--ink2)}
+.skb{height:4px;background:rgba(0,0,0,.06);border-radius:2px;overflow:hidden}
+.skf{height:100%;background:linear-gradient(90deg,var(--gold-d),var(--gold));border-radius:2px;transition:width .8s}
+
+.pf{display:flex;gap:5px;margin-bottom:1.1rem;overflow-x:auto;padding-bottom:3px}
+.pb{padding:5px 13px;border:.5px solid var(--div);background:var(--wh);font-family:'Tajawal',sans-serif;font-size:12px;color:var(--muted);cursor:pointer;border-radius:20px;white-space:nowrap;transition:all .2s}
+.pb.on,.pb:hover{border-color:var(--gold);color:var(--gold-d);background:var(--gold-ll)}
+
+.wk{background:var(--wh);border:.5px solid var(--div);border-radius:var(--r);margin-bottom:.8rem;overflow:hidden;box-shadow:var(--sh);transition:border-color .2s}
+.wk:hover{border-color:rgba(201,168,76,.35)}
+.wk.completed{border-color:rgba(201,168,76,.6);background:linear-gradient(to left,var(--gold-ll),var(--wh) 40%)}
+.wkhd{display:flex;align-items:center;gap:11px;padding:.9rem 1.1rem;cursor:pointer}
+.wknum{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--gold);font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.wk.completed .wknum{background:var(--gold);color:var(--ink)}
+.wkinf{flex:1}.wktit{font-size:14px;font-weight:700;color:var(--ink);line-height:1.3}
+.wksub{font-size:11px;color:var(--muted);margin-top:1px}
+.wkrt{display:flex;align-items:center;gap:7px}
+.ptag{font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;white-space:nowrap}
+.wkch{font-size:17px;color:var(--muted);transition:transform .25s;user-select:none}
+.wk.open .wkch{transform:rotate(180deg)}
+.gbadge{font-size:11px;font-weight:700;color:var(--gold-d);background:var(--gold-l);padding:2px 8px;border-radius:10px;display:none}
+.wk.graded .gbadge{display:inline-block}
+.wkbody{display:none;border-top:.5px solid var(--div)}.wk.open .wkbody{display:block}
+
+.wttabs{display:flex;border-bottom:.5px solid var(--div);background:var(--cream);overflow-x:auto}
+.wt{flex:1;min-width:65px;padding:9px 5px;border:none;background:transparent;font-family:'Tajawal',sans-serif;font-size:12px;color:var(--muted);cursor:pointer;transition:all .2s;border-bottom:2px solid transparent;white-space:nowrap}
+.wt.on{color:var(--gold-d);font-weight:700;border-bottom-color:var(--gold)}
+.wp{display:none;padding:1.1rem}.wp.on{display:block}
+
+.thp{font-size:13px;color:var(--ink2);line-height:1.75;margin-bottom:.45rem}
+.thb{display:flex;gap:7px;font-size:13px;color:var(--ink2);line-height:1.6;margin-bottom:.25rem;padding-right:6px}
+.thb::before{content:'◆';color:var(--gold);font-size:6px;margin-top:6px;flex-shrink:0}
+.thh{font-size:10px;font-weight:700;letter-spacing:1px;color:var(--gold-d);text-transform:uppercase;margin:1rem 0 .35rem;padding-bottom:3px;border-bottom:.5px solid var(--div)}
+
+.vw{border-radius:var(--rm);overflow:hidden;background:#000;aspect-ratio:16/9;margin:.875rem 0;position:relative}
+.vph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a1a2e,#16213e);cursor:pointer;gap:.4rem}
+.vpb{width:54px;height:54px;background:rgba(201,168,76,.9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;transition:transform .2s}
+.vpb:hover{transform:scale(1.1)}
+.vtxt{font-size:11.5px;color:rgba(255,255,255,.65);text-align:center;padding:0 1rem}
+.vlb{background:rgba(201,168,76,.15);border:.5px solid var(--gold);color:var(--gold);font-family:'Tajawal',sans-serif;font-size:12px;padding:5px 14px;border-radius:20px;cursor:pointer;margin-top:.4rem}
+
+.rc{border:.5px solid var(--div);border-radius:var(--rm);padding:9px 12px;margin-bottom:6px;background:var(--cream);cursor:pointer;transition:border-color .15s;text-decoration:none;display:block}
+.rc:hover{border-color:var(--gold)}
+.rc.free{border-right:3px solid #059669}.rc.paid{border-right:3px solid #9A3412}
+.rtag{font-size:9.5px;font-weight:700;letter-spacing:.7px;color:var(--muted);text-transform:uppercase;margin-bottom:2px}
+.rn{font-size:12.5px;color:var(--ink);font-weight:700;margin-bottom:1px}
+.rd{font-size:11px;color:var(--muted);line-height:1.35}
+.ru{font-size:9.5px;color:var(--gold-d);direction:ltr;text-align:left;margin-top:2px}
+.fbadge{display:inline-block;font-size:9px;font-weight:700;background:#DCFCE7;color:#166534;padding:1px 6px;border-radius:8px;margin-left:4px}
+.pbadge{display:inline-block;font-size:9px;font-weight:700;background:#FEE2E2;color:#991B1B;padding:1px 6px;border-radius:8px;margin-left:4px}
+
+.ab{background:var(--gold-ll);border:.5px solid var(--gold);border-radius:var(--rm);padding:1.1rem;margin-top:.875rem}
+.abh{font-size:11px;font-weight:700;color:var(--gold-d);margin-bottom:.75rem}
+.cr{display:flex;align-items:center;gap:9px;margin-bottom:.55rem;cursor:pointer}
+.cb{width:21px;height:21px;border:2px solid var(--gold);border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;background:white}
+.cb.checked{background:var(--gold);border-color:var(--gold)}
+.cb.checked::after{content:'✓';font-size:12px;color:white;font-weight:900}
+.cl{font-size:13px;color:var(--ink);font-weight:500}
+.gs{margin-top:.875rem;padding-top:.75rem;border-top:.5px solid var(--div)}
+.gl{font-size:11.5px;font-weight:700;color:var(--gold-d);margin-bottom:.45rem}
+.gir{display:flex;align-items:center;gap:9px}
+.gi{width:65px;padding:7px 9px;border:1.5px solid var(--div);border-radius:var(--rs);font-family:'Tajawal',sans-serif;font-size:15px;font-weight:700;color:var(--ink);text-align:center;outline:none;transition:border-color .2s}
+.gi:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.2)}
+.gsuf{font-size:12.5px;color:var(--muted)}
+.sgb{padding:6px 16px;background:var(--gold-d);color:white;border:none;border-radius:var(--rs);font-family:'Tajawal',sans-serif;font-size:12.5px;cursor:pointer}
+.sgb:hover{background:var(--gold)}
+
+.sechd{font-size:20px;font-weight:700;margin-bottom:.2rem}
+.secsub{font-size:12px;color:var(--muted);margin-bottom:1rem}
+
+.sc{background:var(--wh);border:.5px solid var(--div);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);margin-bottom:.875rem}
+.schd{padding:.75rem 1.1rem;font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px}
+.si{padding:.65rem 1.1rem;border-top:.5px solid var(--div);display:grid;grid-template-columns:1fr auto;gap:.4rem;align-items:start;text-decoration:none;transition:background .15s}
+.si:hover{background:var(--cream)}
+.sinm{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:1px}
+.sidc{font-size:11px;color:var(--muted);line-height:1.35}
+.siu{font-size:10px;color:var(--gold-d);font-weight:500;direction:ltr;text-align:right;padding-top:2px}
+
+.shcard{background:var(--wh);border:.5px solid var(--div);border-radius:var(--r);padding:1.1rem;margin-bottom:.875rem;box-shadow:var(--sh)}
+.shnm{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:.25rem}
+.shar{font-size:11px;color:var(--gold-d);font-weight:600;margin-bottom:.4rem}
+.shdc{font-size:13px;color:var(--ink2);line-height:1.6;margin-bottom:.5rem}
+.shtgs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:.5rem}
+.shtg{font-size:10.5px;padding:2px 9px;border-radius:20px;font-weight:600}
+.shmeta{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:.5rem;font-size:11px;color:var(--muted)}
+.shmeta strong{color:var(--ink2)}
+.shtip{font-size:11.5px;color:var(--gold-d);background:var(--gold-ll);border-right:3px solid var(--gold);padding:.5rem .75rem;border-radius:0 var(--rs) var(--rs) 0;margin-top:.6rem}
+
+.lwstep{display:flex;gap:11px;padding:.75rem 0;border-bottom:.5px solid var(--div)}
+.lwnum{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--gold);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.lwcont h4{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.lwcont p{font-size:12px;color:var(--muted);line-height:1.5}
+
+.costtbl{width:100%;border-collapse:collapse;margin-top:.75rem}
+.costtbl th{font-size:11px;font-weight:700;color:var(--gold-d);text-align:right;padding:6px 10px;background:var(--gold-ll);border:.5px solid var(--div)}
+.costtbl td{font-size:12px;color:var(--ink2);padding:6px 10px;border:.5px solid var(--div);line-height:1.4}
+.costtbl tr:nth-child(even) td{background:var(--cream)}
+
+.bigsv{display:flex;justify-content:center;margin:1.25rem 0}
+.csvg{width:170px;height:170px}
+.cbg{fill:none;stroke:rgba(0,0,0,.06);stroke-width:11}
+.cfg{fill:none;stroke:var(--gold);stroke-width:11;stroke-linecap:round;stroke-dasharray:502;transition:stroke-dashoffset 1s ease}
+.ctxt{font-size:30px;font-weight:900;fill:var(--ink);font-family:'Tajawal',sans-serif;text-anchor:middle;dominant-baseline:middle}
+.clbl{font-size:12px;fill:var(--muted);text-anchor:middle;dominant-baseline:middle}
+.wpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:7px}
+.wpc{border:.5px solid var(--div);border-radius:var(--rm);padding:.75rem;background:var(--wh);text-align:center}
+.wpc.done{border-color:var(--gold);background:var(--gold-ll)}
+.wpc-n{font-size:10.5px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.wpc-t{font-size:11px;color:var(--ink);font-weight:500;margin-bottom:4px;line-height:1.3}
+.wpc-g{font-size:15px;font-weight:900;color:var(--gold-d)}
+.pscards{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:1.1rem}
+.pscard{border-radius:var(--rm);padding:.9rem;border:.5px solid var(--div)}
+
+.toast{position:fixed;bottom:1.25rem;left:50%;transform:translateX(-50%) translateY(60px);background:var(--ink);color:white;padding:.65rem 1.35rem;border-radius:30px;font-size:13px;font-weight:500;z-index:999;transition:transform .3s;pointer-events:none;border:.5px solid var(--gold)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+@media(max-width:600px){.hero h1{font-size:21px}.hstats{gap:1.1rem}.wpgrid{grid-template-columns:repeat(2,1fr)}.pscards{grid-template-columns:1fr}.shmeta{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+<div class="navi">
+  <div class="nlogo">The Atelier ✦ قطر</div>
+  <div class="ntabs">
+    <button class="nt on" onclick="gp('home',this)">الرئيسية</button>
+    <button class="nt" onclick="gp('courses',this)">الدروس</button>
+    <button class="nt" onclick="gp('resources',this)">المصادر</button>
+    <button class="nt" onclick="gp('qatar',this)">🇶🇦 قطر</button>
+    <button class="nt" onclick="gp('progress',this)">تقدمي</button>
+  </div>
+  <div class="ppill" onclick="gp('progress',null)"><span id="npct">0%</span> مكتمل</div>
+</div>
+</nav>
+
+<!-- HOME -->
+<div id="pg-home" class="pg on"><div class="pi">
+  <div class="hero">
+    <div class="hbadge">✦ برنامج الأتيليه — نسخة قطر</div>
+    <h1>The Complete Atelier</h1>
+    <p class="hsub">الخياطة · الخامات · Procreate · التسويق · دراسة الجدوى القطرية · أسواق الأقمشة في الدوحة</p>
+    <div class="hstats">
+      <div><div class="stn">٣</div><div class="stl">أشهر</div></div>
+      <div><div class="stn">٨٤</div><div class="stl">ساعة</div></div>
+      <div><div class="stn">١٢</div><div class="stl">أسبوع</div></div>
+      <div><div class="stn">٤</div><div class="stl">مراحل</div></div>
+    </div>
+  </div>
+  <div class="op">
+    <div class="ophd"><div class="opt">تقدمك الكلي</div><div class="opp" id="hpct">0%</div></div>
+    <div class="pbo"><div class="pbi" id="hbar" style="width:0%"></div></div>
+    <div class="pd" id="hdet">٠ من ١٢ درس مكتمل</div>
+    <div class="skbars" id="skbars"></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin-bottom:1.1rem">
+    <div onclick="gp('courses',document.querySelectorAll('.nt')[1])" style="background:var(--ink);color:var(--gold);border-radius:var(--r);padding:1.1rem;cursor:pointer;border:.5px solid rgba(201,168,76,.3)">
+      <div style="font-size:20px;margin-bottom:.35rem">📚</div>
+      <div style="font-size:13.5px;font-weight:700;margin-bottom:.15rem">ابدئي الدروس</div>
+      <div style="font-size:11px;opacity:.55">١٢ أسبوع · ساعة يومياً</div>
+    </div>
+    <div onclick="gp('qatar',document.querySelectorAll('.nt')[3])" style="background:var(--wh);border:.5px solid var(--div);border-radius:var(--r);padding:1.1rem;cursor:pointer;box-shadow:var(--sh)">
+      <div style="font-size:20px;margin-bottom:.35rem">🇶🇦</div>
+      <div style="font-size:13.5px;font-weight:700;margin-bottom:.15rem">دليل قطر</div>
+      <div style="font-size:11px;color:var(--muted)">أسواق · قوانين · أسعار</div>
+    </div>
+  </div>
+  <div style="background:var(--wh);border:.5px solid var(--div);border-radius:var(--r);padding:1.1rem;box-shadow:var(--sh)">
+    <div style="font-size:14px;font-weight:700;margin-bottom:.75rem">المراحل الأربع</div>
+    <div id="phases-ov"></div>
+  </div>
+</div></div>
+
+<!-- COURSES -->
+<div id="pg-courses" class="pg"><div class="pi">
+  <div class="sechd">الدروس الأسبوعية</div>
+  <div class="secsub">اضغطي على أي درس · كل درس ساعة واحدة يومياً</div>
+  <div class="pf" id="pf"></div>
+  <div id="wc"></div>
+</div></div>
+
+<!-- RESOURCES -->
+<div id="pg-resources" class="pg"><div class="pi">
+  <div class="sechd">المصادر والمواقع التعليمية</div>
+  <div class="secsub">مُصنّفة: ✅ مجاني · 💳 مدفوع · جميع الروابط موثّقة وتعمل</div>
+  <div style="background:var(--wh);border:.5px solid var(--div);border-radius:var(--r);padding:1.1rem;margin-bottom:1rem;box-shadow:var(--sh)">
+    <div style="font-size:14px;font-weight:700;margin-bottom:.75rem"><span class="fbadge">✅ مجاني</span> قنوات يوتيوب موثّقة</div>
+    <div id="ytlist"></div>
+  </div>
+  <div style="background:var(--wh);border:.5px solid var(--div);border-radius:var(--r);padding:1.1rem;margin-bottom:1rem;box-shadow:var(--sh)">
+    <div style="font-size:14px;font-weight:700;margin-bottom:.75rem"><span class="fbadge">✅ مجاني</span> مواقع ومنصات مجانية</div>
+    <div id="freelist"></div>
+  </div>
+  <div style="background:var(--wh);border:.5px solid var(--div);border-radius:var(--r);padding:1.1rem;margin-bottom:1rem;box-shadow:var(--sh)">
+    <div style="font-size:14px;font-weight:700;margin-bottom:.75rem"><span class="pbadge">💳 مدفوع</span> منصات مدفوعة — للمرحلة المتقدمة</div>
+    <div id="paidlist"></div>
+  </div>
+</div></div>
+
+<!-- QATAR -->
+<div id="pg-qatar" class="pg"><div class="pi">
+  <div class="sechd">🇶🇦 دليل قطر</div>
+  <div class="secsub">أسواق الأقمشة · قوانين الترخيص · الأسعار الحقيقية</div>
+  <div style="display:flex;gap:5px;margin-bottom:1rem;overflow-x:auto;padding-bottom:3px">
+    <button class="pb on" onclick="qTab('shops',this)">🛍️ أسواق الأقمشة</button>
+    <button class="pb" onclick="qTab('laws',this)">⚖️ القوانين</button>
+    <button class="pb" onclick="qTab('costs',this)">💰 الأسعار</button>
+  </div>
+  <div id="qt-shops"></div>
+  <div id="qt-laws" style="display:none"></div>
+  <div id="qt-costs" style="display:none"></div>
+</div></div>
+
+<!-- PROGRESS -->
+<div id="pg-progress" class="pg"><div class="pi">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem">
+    <div><div style="font-size:20px;font-weight:700">تقدمي في البرنامج</div><div style="font-size:12px;color:var(--muted);margin-top:2px">رحلتك نحو الاحتراف</div></div>
+    <button onclick="resetAll()" style="font-size:12px;color:var(--muted);cursor:pointer;padding:5px 11px;border:.5px solid var(--div);border-radius:20px;background:var(--wh);font-family:'Tajawal',sans-serif">إعادة تعيين</button>
+  </div>
+  <div style="background:var(--wh);border:.5px solid var(--div);border-radius:var(--r);padding:1.35rem;box-shadow:var(--sh);margin-bottom:1.1rem">
+    <div class="bigsv">
+      <svg class="csvg" viewBox="0 0 180 180">
+        <circle class="cbg" cx="90" cy="90" r="80"/>
+        <circle class="cfg" id="cfg" cx="90" cy="90" r="80" transform="rotate(-90 90 90)" style="stroke-dashoffset:502"/>
+        <text class="ctxt" x="90" y="85" id="cpct">0%</text>
+        <text class="clbl" x="90" y="107" id="cdone">٠/١٢ درس</text>
+      </svg>
+    </div>
+    <div style="text-align:center;font-size:13px;color:var(--muted)" id="avgtxt">لم تُدخلي درجات بعد</div>
+  </div>
+  <div style="font-size:14px;font-weight:700;margin-bottom:.65rem">تفاصيل كل درس</div>
+  <div class="wpgrid" id="wpgrid"></div>
+  <div class="pscards" id="pscards" style="margin-top:1.1rem"></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+<script>
+const WKS=[{"week": "١", "phase": 1, "phase_name": "المرحلة الأولى — الحرفة والأساس", "title": "الخامات والأقمشة — عالم المواد", "subtitle": "رسم الخامات، تسمية القطع، فهم طبيعة كل قماش", "theory": "تخيّلي أنكِ تدخلين إلى محل قماش لأول مرة — كيف تعرفين ماذا تختارين؟\n\n═══ أنواع الأقمشة الأساسية ═══\n\n① القطن (Cotton): أكثر الأقمشة شيوعاً. ناعم، قابل للغسيل، سهل الخياطة. مثالي للمبتدئات.\n② الكتان (Linen): طبيعي وخشن قليلاً، مناسب للصيف، يشكّل تجاعيد جميلة.\n③ الحرير الطبيعي (Silk): الملك بين الأقمشة. لامع، ناعم، يتزلّق تحت الإبرة.\n④ الصوف (Wool): دافئ وثقيل. يُستخدم في الملابس الشتوية والبدل.\n⑤ الشيفون (Chiffon): شفاف ورقيق. يسقط بشكل جميل. صعب التحكم به.\n⑥ الساتان (Satin): لامع من الأمام، مطفأ من الخلف. فاخر جداً.\n⑦ الدنيم (Denim): سميك ومتين. يحتاج إبرة سميكة في المكينة.\n⑧ الجيرسيه (Jersey): مطاط ومرن. لا يحتاج خياطة حواف.\n\n═══ مصطلحات أساسية ═══\n\n• Grain Line: اتجاه الخيط الرئيسي في القماش\n• Bias Cut: القص بزاوية ٤٥ درجة\n• Selvage: الحافة المُحاكة للقماش\n• Interfacing: قماش تقوية خلفي", "practical": "المشروع: كراسة الأقمشة الشخصية\n\n① اجمعي ٥ إلى ٨ قصاصات من أقمشة مختلفة\n② لكل قصاصة: الصقيها في كراسة واكتبي خصائصها\n③ تجربة اتجاه الخيط: حاولي تمزيق القصاصة باتجاه الخيوط\n④ تجربة السقوط: أمسكي كل قطعة وأسقطيها — كيف تسقط؟\n⑤ صوّري كل قصاصة مقرّبة وأضيفيها للكراسة", "video": "https://www.youtube.com/embed/vjm8-4kM9f0", "video_title": "أنواع الأقمشة — شرح كامل للمبتدئين", "resources": [["Sewing.com", "https://www.sewing.com/fabric-guide/", "مرجع شامل لأنواع الأقمشة"], ["YouTube", "https://youtube.com/results?search_query=أنواع+الأقمشة", "يوتيوب عربي"]], "image_prompt": "fabric swatches cotton silk linen satin chiffon flat lay"}, {"week": "٢", "phase": 1, "phase_name": "المرحلة الأولى — الحرفة والأساس", "title": "أساسيات الخياطة — المكينة والغرز", "subtitle": "إعداد المكينة، أنواع الغرز، خياطة أول قطعة", "theory": "مكينة الخياطة ليست أداة معقدة — هي صديقتك بمجرد أن تتعرفي عليها.\n\n═══ أجزاء المكينة ═══\n\n① البكرة العلوية: توضع عليها بكرة الخيط العلوي\n② المكوك: أسطوانة صغيرة تحت الإبرة فيها الخيط السفلي\n③ الإبرة: أنواع مختلفة لأقمشة مختلفة\n④ ضاغطة القدم: تضغط على القماش أثناء الخياطة\n⑤ منظم التوتر: يتحكم في قوة التقاء الخيطين\n\n═══ أنواع الغرز ═══\n\n• الغرزة المستقيمة: الأساس في معظم الخياطة\n• الزيجزاج: لتثبيت حواف القماش\n• الغرزة المخفية: لرفع الحواف باحتراف\n• الأوفرلوك: لحف الأطراف بشكل احترافي", "practical": "المشروع: كيس قماشي متكامل\n\n① إعداد المكينة: ضبط التوتر، تعبئة المكوك، تمرير الخيط\n② تمارين التحكم: خياطة خطوط مستقيمة ومنحنية\n③ اطوي القماش للنصف (الوجه للداخل)\n④ خيطي الجانبين بغرزة ١ سم من الحافة\n⑤ اطوي الحافة العلوية وأدخلي الشريط", "video": "https://www.youtube.com/embed/tgmBYCnqkto", "video_title": "تعلمي الخياطة من الصفر — المكينة والغرز", "resources": [["Professor Pincushion", "https://www.professorpincushion.com", "دروس مجانية للمبتدئات"], ["Sew Very Easy", "https://youtube.com/@SewVeryEasy", "يوتيوب مجاني"]], "image_prompt": "sewing machine parts bobbin needle presser foot labeled"}, {"week": "٣", "phase": 1, "phase_name": "المرحلة الأولى — الحرفة والأساس", "title": "رسم الأزياء — من الفكرة إلى الورقة", "subtitle": "تناسبات الجسم، رسم الكروكي، مبادئ الذوق", "theory": "═══ نظام التناسبات — ٩ رؤوس ═══\n\nفي رسم الأزياء نستخدم ٩ رؤوس لجسم الموديل — أطول من الواقعي لإبراز الملابس بشكل أجمل.\n\n• الرأس: القسم ١  |  الكتفان: القسم ٢  |  الخصر: القسم ٣\n• الأرداف: القسم ٤  |  الركبة: القسم ٦.٥  |  القدم: القسم ٩\n\n═══ خطوط التصميم الأساسية ═══\n\n• A-Line: ضيق من الأعلى ومتسع للأسفل\n• Empire: الخصر مرتفع أسفل الصدر\n• Shift: خط مستقيم من الكتف للركبة\n• Fitted: يتبع منحنيات الجسم بدقة\n\n═══ مبادئ الذوق ═══\n\n• التوازن: توزيع متناسب للتصميم\n• التناسب: حجم التفاصيل مع حجم القطعة\n• التباين: لونان متضادان يجعلان التصميم حيّاً\n• التناغم اللوني: الألوان المتجاورة في عجلة الألوان", "practical": "المشروع: Croquis + مجموعة تصاميم\n\n① ارسمي خط المنتصف والأفق على الورق\n② قسّمي الورقة إلى ٩ أجزاء متساوية\n③ ارسمي الرأس، الكتفان، الخصر، الأرداف، الساقان\n④ صمّمي عباية كاملة فوق الهيكل\n⑤ أضيفي الألوان وجربي مزيجاً منسجماً", "video": "https://www.youtube.com/embed/yG-t_mHyaas", "video_title": "رسم تصميم الأزياء — الكروكي من الصفر", "resources": [["Fashion Illustration Tribe", "https://www.fashionillustrationtribe.com", "أفضل موقع لرسم الأزياء"], ["Skillshare", "https://www.skillshare.com", "كورسات رسم أزياء"]], "image_prompt": "fashion croquis figure 9 heads proportion pencil sketch"}, {"week": "٤", "phase": 1, "phase_name": "المرحلة الأولى — الحرفة والأساس", "title": "الباترون والمانيكان — بناء القطعة", "subtitle": "قراءة الباترون، تفصيل القماش، العمل على المانيكان", "theory": "═══ ما هو الباترون؟ ═══\n\nالباترون هو خريطة الملبس — قطع ورق بالحجم الطبيعي نضعها فوق القماش ونقص حولها.\n\n• الباترون الأساسي (Sloper): مصنوع على قياساتك الشخصية\n• الباترون الجاهز: متاح بمقاسات قياسية جاهز للاستخدام\n\n═══ القياسات الأساسية ═══\n\n① محيط الصدر  ② محيط الخصر  ③ محيط الأرداف\n④ طول الظهر  ⑤ عرض الكتفين\n\n═══ علامات الباترون ═══\n\n• السهم: اتجاه خيط القماش\n• الشق (Notch): لمطابقة القطع\n• CF/CB: المنتصف الأمامي/الخلفي\n• Fold Line: خط الطية", "practical": "المشروع: تنورة مستقيمة كاملة\n\n① خذي قياساتك: محيط الخصر + الأرداف + الطول المطلوب\n② ارسمي الباترون على الكارتون\n③ ضعي الباترون فوق القماش مع مراعاة اتجاه الخيط\n④ قصي القماش بدقة مع ترك ١.٥ سم بدل خياطة\n⑤ خيطي الجانبين وأضيفي السحاب والحاشية\n⑥ ضعي التنورة على المانيكان وراقبي السقوط", "video": "https://www.youtube.com/embed/BhFSCHSi4Y4", "video_title": "الباترون للمبتدئين — خطوة بخطوة", "resources": [["Professors of Fashion", "https://youtube.com/@professorofclothing", "باترون متخصص"], ["Made to Sew", "https://youtube.com/@madetosew", "خياطة من الصفر"]], "image_prompt": "sewing pattern pieces paper cutting fabric measurement"}, {"week": "٥", "phase": 2, "phase_name": "المرحلة الثانية — التصميم الرقمي والورقي", "title": "تصميم الأزياء على الورق — الأسلوب الاحترافي", "subtitle": "أدوات الرسم اليدوي، الظل والإضاءة، تصميم عبايات", "theory": "الرسم اليدوي أساس كل تصميم رقمي ناجح — كل المصممون الكبار يبدأون بالورق والقلم.\n\n═══ أدوات الرسم الاحترافي ═══\n\n① أقلام Copic: الأداة الأولى للمصممين المحترفين\n② الماركر العادي: بديل اقتصادي جيد للمبتدئات\n③ الألوان المائية: تعطي مظهراً ناعماً جميلاً\n④ القلم الجاف الرفيع (Liner): للتفاصيل الدقيقة\n\n═══ كيف ترسمين ملمس القماش؟ ═══\n\n• الحرير والساتان: خطوط ضوء بيضاء حادة، ظل داكن قوي\n• القطن والكتان: ظل هادئ ومتدرج بدون لمعة\n• الشيفون: شبه شفاف، ارسمي ما خلفه بلون باهت\n• التطريز: نقاط متكررة، خطوط دقيقة", "practical": "المشروع: ٣ تصاميم عبايات احترافية\n\n① عباية كلاسيكية: خط مستقيم، رقبة دائرية، كُم طويل + ظل وإضاءة\n② عباية كيمونو: كُم متدلٍّ بزاوية + حزام في الخصر\n③ عباية العيد: تطريز على الحافة والرقبة + لون لامع\nلكل تصميم: ارسمي Flat Sketch للأمام والخلف", "video": "https://www.youtube.com/embed/IeZaGBFkTuU", "video_title": "رسم تصميم العباية — تقنيات احترافية", "resources": [["Fashion Design Drawing", "https://www.amazon.com/Fashion-Design-Drawing-Course-Hopkins/dp/0764136143", "كتاب مرجعي"], ["Vogue Patterns", "https://voguepatterns.mccall.com", "أنماط احترافية"]], "image_prompt": "fashion designer sketching abaya design paper professional illustration"}, {"week": "٦", "phase": 2, "phase_name": "المرحلة الثانية — التصميم الرقمي والورقي", "title": "Procreate — البداية والإعداد", "subtitle": "واجهة التطبيق، أنواع الفرش، ضبط إعدادات العمل", "theory": "Procreate هو أقوى تطبيق رسم على iPad — مرسمتك الرقمية الكاملة في لوح صغير.\n\n═══ الواجهة ═══\n\n① لوحة الطبقات (Layers): كل طبقة مستقلة قابلة للتعديل\n② الفرش (Brushes): مئات الأنواع — Studio Pen، Soft Airbrush، Watercolor\n③ لوحة الألوان: احفظي مجموعة ألوان كاملة\n④ Transform Tool: لتحريك وتدوير أي طبقة\n\n═══ نظام الطبقات للأزياء ═══\n\nطبقة ١: الهيكل (Croquis) بخط خفيف\nطبقة ٢: اللون الأساسي (Fill Color)\nطبقة ٣: الظل والإضاءة\nطبقة ٤: التفاصيل والزخارف\nطبقة ٥: الخطوط الحادة (Line Art)", "practical": "المشروع: أول تصميم رقمي في Procreate\n\n① New Canvas: ٢٤٨٠×٣٥٠٨ بكسل، DPI 300\n② استوردي Croquis Template وخففي الشفافية لـ ٣٠٪\n③ ارسمي خطوط العباية بـ Studio Pen على Layer جديدة\n④ Color Drop لتلوين الشكل المغلق\n⑤ Clipping Mask + Soft Airbrush للظل\n⑥ صدّري بصيغة JPEG للسوشال ميديا", "video": "https://www.youtube.com/embed/Z3UQNVbSFWQ", "video_title": "Procreate للمبتدئين — الدليل الكامل", "resources": [["Procreate Handbook", "https://procreate.com/handbook", "الدليل الرسمي المجاني"], ["Bardot Brush", "https://youtube.com/@bardotbrush", "يوتيوب مجاني"]], "image_prompt": "procreate ipad fashion design digital illustration layers tablet stylus"}, {"week": "٧", "phase": 2, "phase_name": "المرحلة الثانية — التصميم الرقمي والورقي", "title": "Procreate — عباية رقمية كاملة", "subtitle": "تلوين احترافي، أنماط، تطريز رقمي، تصدير", "theory": "═══ تقنيات التلوين المتقدمة ═══\n\n① Clipping Mask: ارسمي داخل شكل معين فقط دون الخروج منه\n② Gradient للأقمشة اللامعة: تدرج بين لونين من نفس العائلة\n③ رسم النمط المتكرر: Actions > Canvas > Pattern Preview\n④ التطريز رقمياً: فرش مجانية من Gumroad + Blending Mode Multiply\n\n═══ تصدير التصميم ═══\n\n• JPEG: للسوشال ميديا\n• PNG: مع خلفية شفافة\n• PDF: للطباعة الاحترافية\n• احتفظي دائماً بالملف الأصلي ", "practical": "المشروع: عباية رمضان رقمية\n\n① Layer للكروكي بشفافية ٢٠٪\n② ارسمي خطوط العباية (قفطان رمضاني)\n③ اللون الأساسي: كحلي عميق + تدرج\n④ التطريز الذهبي على الصدر والأكمام\n⑤ نسختان إضافيتان بألوان مختلفة\n⑥ Design Board: الثلاث نسخ جانباً لجانب ثم صدّري PDF", "video": "https://www.youtube.com/embed/xDPNl6dRSL8", "video_title": "تصميم عباية في Procreate — كامل", "resources": [["Gumroad Fashion Brushes", "https://gumroad.com/discover?query=procreate+fashion", "فرش مجانية"], ["Teela Cunningham", "https://youtube.com/@teelac", "كورس متكامل"]], "image_prompt": "procreate digital abaya design arabic fashion illustration colorful"}, {"week": "٨", "phase": 2, "phase_name": "المرحلة الثانية — التصميم الرقمي والورقي", "title": "تنظيم مجموعة تصاميم — Collection Planning", "subtitle": "بناء كولكشن متسق، لوحة الألوان، Look Book", "theory": "═══ كيف تبنين كولكشن؟ ═══\n\nالخطوة ١: تحديد الفكرة — ما الشعور؟ من العميلة؟ ما الموسم؟\nالخطوة ٢: Mood Board — صور إلهام\nالخطوة ٣: لوحة الألوان — قاعدة ٦٠-٣٠-١٠\n• ٦٠٪ اللون الأساسي  |  ٣٠٪ اللون الثانوي  |  ١٠٪ لون التأكيد\n\nمثال كولكشن رمضاني:\n• ٦٠٪ كحلي عميق + ٣٠٪ كريمي دافئ + ١٠٪ ذهبي\n\n═══ الـ Look Book ═══\n\nالغلاف: اسم المجموعة + الموسم + الشعار\nصفحة الإلهام: Mood Board\nلوحة الألوان والخامات\nصفحة لكل قطعة: التصميم + الاسم + الألوان + السعر", "practical": "المشروع: Look Book لكولكشن عيد الفطر\n\n① صمّمي ٦ قطع متسقة:\n— عباية يومية  —  عباية مطرزة  —  عباية شيفون\n— عباية فصفصة  —  عباية كيمونو  —  عباية أطفال\n② اختاري ٣ ألوان رئيسية للكولكشن كله\n③ على Canva: صمّمي Look Book A4\n— غلاف + صفحة لكل قطعة + لوحة الألوان\n④ صدّري PDF وشاركيه", "video": "https://www.youtube.com/embed/sJWmqCGBpnY", "video_title": "كيف تبنين Collection ناجحة", "resources": [["Canva Look Book", "https://www.canva.com/lookbook/templates/", "قوالب مجانية"], ["WGSN", "https://www.wgsn.com", "توقعات الموضة"]], "image_prompt": "fashion collection lookbook abaya design arabic editorial mood board"}, {"week": "٩", "phase": 3, "phase_name": "المرحلة الثالثة — التسويق والإعلان", "title": "هوية المحل والعلامة التجارية", "subtitle": "الاسم، الشعار، الهوية البصرية الكاملة", "theory": "═══ ما هي العلامة التجارية؟ ═══\n\nهي ما يقوله الناس عنك عندما لا تكونين في الغرفة.\n\n① القيم: ما الذي تؤمنين به؟\n② الشخصية: راقٍ وهادئ؟ عصري ومرح؟\n③ الوعد: ماذا تضمنين لعملائك؟\n\n═══ الهوية البصرية ═══\n\nالألوان ومعانيها:\n• الأسود + الذهبي: فخامة وأصالة — الأنسب للخليج\n• الكريمي: نقاء وبساطة\n• الوردي الهادئ: أنوثة ورقة\n\nنبرة الصوت — رسمية أم ودية؟\n• رسمية: نسعد بخدمتكم\n• ودية: حياكِ! شو رأيكِ؟", "practical": "المشروع: هوية كاملة لمحل عبايات\n\n① اختاري اسم المحل: قصير، سهل النطق، يعكس الهوية\n② ملء Brand Sheet: الاسم، القيم، الجملة التعريفية، العميل المثالي\n③ تصميم الشعار على Canva: جربي ٣ تصاميم مختلفة\n④ لوحة الألوان: ٣-٥ ألوان متناسقة\n⑤ طبّقي الهوية على بروفايل إنستغرام وهمي", "video": "https://www.youtube.com/embed/lHZNdLz3Z0g", "video_title": "كيف تبنين علامة تجارية قوية", "resources": [["Canva Brand Kit", "https://www.canva.com/brand-hub/", "هوية بصرية مجانية"], ["HubSpot Brand Guide", "https://blog.hubspot.com/marketing/brand-identity", "دليل شامل"]], "image_prompt": "abaya brand identity logo design arabic fashion boutique elegant gold"}, {"week": "١٠", "phase": 3, "phase_name": "المرحلة الثالثة — التسويق والإعلان", "title": "السوشال ميديا والمحتوى التسويقي", "subtitle": "إنستغرام، تيك توك، المحتوى الذي يبيع", "theory": "═══ أنواع المحتوى الرابح (٤ أنواع) ═══\n\n① محتوى المنتج (٤٠٪): صور العبايات، فيديو السقوط، تفاصيل مقرّبة\n② وراء الكواليس (٣٠٪): عملية الخياطة، استلام خامات، يوم في حياة المحل\n③ محتوى قيمة (٢٠٪): كيف تختارين اللون، نصائح العناية بالأقمشة\n④ التفاعل (١٠٪): استطلاعات، أسئلة، مشاركة تعليقات\n\n═══ الصورة البيعية المثالية ═══\n\n• الإضاءة: ضوء طبيعي دائماً، قرب النافذة\n• الخلفية: بيضاء أو كريمية نظيفة\n• الزوايا: أمامية، جانبية، خلفية، ومقرّبة\n\n═══ Content Calendar ═══\n\nالسبت: منتج جديد  |  الثلاثاء: نصيحة  |  الخميس: وراء الكواليس", "practical": "المشروع: خطة محتوى شهر كامل\n\n① إنشاء حساب وهمي تجريبي بالاسم والشعار\n② تصميم ٩ منشورات متسقة على Canva\n③ كتابة ٥ كابشنات بيعية بالعربي مع Call to Action\n④ إنشاء Content Calendar لأسبوعين على Notion\n⑤ كتابة ٣٠ هاشتاق: كبيرة + متوسطة + صغيرة", "video": "https://www.youtube.com/embed/u0y2H9WcKOQ", "video_title": "استراتيجية إنستغرام للمتاجر الصغيرة", "resources": [["Later — جدولة منشورات", "https://later.com", "أداة مجانية"], ["Meta Business", "https://facebook.com/business", "مساعدة الأعمال"]], "image_prompt": "instagram content planning social media fashion boutique phone tablet"}, {"week": "١١", "phase": 3, "phase_name": "المرحلة الثالثة — التسويق والإعلان", "title": "الإعلانات المدفوعة والتسويق المتقدم", "subtitle": "Meta Ads، المؤثرون، قائمة العملاء", "theory": "═══ Meta Ads — الفانل التسويقي ═══\n\n① الوعي: الجمهور يرى إعلانك لأول مرة\n② الاهتمام: يتوقف ويتابع حسابك\n③ الرغبة: يتصفح منتجاتك\n④ الشراء: يطلب المنتج\n\n═══ الاستهداف الصح لمحل عبايات ═══\n\n• الجنس: إناث  |  العمر: ١٨-٤٥\n• الموقع: مدينتك أو منطقتك\n• الاهتمامات: أزياء، موضة محتشمة، تسوق أونلاين\n\n═══ أرقام مهمة ═══\n\n• CPM: تكلفة ١٠٠٠ مشاهدة\n• ROAS المثالي: أكثر من ٣ (كل ريال يعود بـ ٣ ريال)\n• ابدئي بـ ٢٠-٣٠ ريال يومياً", "practical": "المشروع: خطة إعلانية متكاملة\n\n① تصميم إعلان Meta وهمي: الجمهور، الميزانية، النص، الصورة\n② جدول متابعة الأداء في Excel: المشاهدات، النقرات، CTR، التكلفة، ROAS\n③ كتابة رسالة تواصل مع Micro Influencer\n④ إنشاء نموذج واتساب بيزنس مع قائمة منتجات", "video": "https://www.youtube.com/embed/IuSWJHMh6X4", "video_title": "Meta Ads للمبتدئين — دليل كامل", "resources": [["Meta Blueprint", "https://facebook.com/business/learn", "تعلم رسمي مجاني"], ["Edraak تسويق", "https://www.edraak.org", "عربي مجاني"]], "image_prompt": "social media advertising meta ads analytics dashboard fashion marketing"}, {"week": "١٢", "phase": 4, "phase_name": "المرحلة الرابعة — دراسة الجدوى والإطلاق", "title": "دراسة جدوى محل عبايات — من الصفر للإطلاق", "subtitle": "التكاليف، الإيرادات، التسعير، خطة العمل القطرية", "theory": "دراسة الجدوى هي الفرق بين حلم وبين مشروع حقيقي.\n\n═══ التكاليف الثابتة ═══\n\n• الإيجار: يختلف بحسب المنطقة والمساحة\n• الرواتب (إن وجدت): ٢,٠٠٠-٤,٠٠٠ ريال/شهر\n• الكهرباء والخدمات: ٥٠٠-١,٢٠٠ ريال\n• اشتراكات رقمية: ٢٠٠-٥٠٠ ريال\n\n═══ التسعير الصحيح ═══\n\nالمعادلة الذهبية:\nسعر البيع = تكلفة الإنتاج × ٢.٥ على الأقل\n\n═══ نقطة التعادل ═══\n\nnقطة التعادل = التكاليف الثابتة ÷ الربح من كل عباية\n\n═══ السوق القطري خصيصاً ═══\n\nسوق العبايات في قطر سوق حيوي ومتنامٍ — قطر من أعلى الدول في الإنفاق على الأزياء النسائية الفاخرة.\n\n• المرأة القطرية تفضل الخامات الفاخرة والتصاميم الحصرية، قدرة شرائية عالية\n• التسويق الشفهي قوي جداً في المجتمع القطري المحدود نسبياً\n• الطلب على العبايات المصممة محلياً في ازدياد مستمر\n• الإقبال على التسوق الإلكتروني ارتفع بشكل ملحوظ", "practical": "المشروع النهائي: دراسة جدوى قطرية + خطة إطلاق\n\n① جدول التكاليف في Excel مع أسعار السوق القطري الحقيقية\n② حساب سعر البيع لـ ٣ منتجات مختلفة\n③ خطة الأشهر الثلاثة الأولى:\n— الشهر ١: إطلاق ناعم للشبكة المقربة\n— الشهر ٢: إطلاق رسمي مع إعلانات\n— الشهر ٣: تحليل وتعديل الاستراتيجية\n④ One Page Business Plan — صفحة واحدة تجمع كل شيء", "video": "https://www.youtube.com/embed/P0GNiH_TPEY", "video_title": "دراسة الجدوى بالعربي — خطوة بخطوة", "resources": [["Strategyzer Canvas", "https://strategyzer.com/canvas", "نموذج خطة العمل"], ["وزارة التجارة القطرية", "https://www.moci.gov.qa", "الترخيص الرسمي"], ["الميزان القانوني", "https://www.almeezan.qa", "قوانين قطر الرسمية"], ["Dubizzle Qatar", "https://www.dubizzle.qa/en/properties/commercial-for-rent/", "أسعار إيجار المحلات"]], "image_prompt": "business plan financial analysis startup boutique abaya fashion Qatar"}];
+const YTL=[["Professor Pincushion", "https://www.youtube.com/@professorpincushion", "أكثر من ٥٠٠ فيديو مجاني — خياطة للمبتدئين خطوة بخطوة، أوضح قناة في العالم", "مجاني"], ["Sew Very Easy", "https://www.youtube.com/@SewVeryEasy", "لورا كويا — ٤٥ سنة خبرة، شرح واضح للمكينة والغرز", "مجاني"], ["Made to Sew", "https://www.youtube.com/@madetosew", "أكثر من ١٥٠ فيديو — باترون وخياطة ملابس احترافية", "مجاني"], ["Evelyn Wood Sewing", "https://www.youtube.com/@EvelynWoodSewing", "متخصصة في Draping على المانيكان والباترون", "مجاني"], ["Bardot Brush", "https://www.youtube.com/@bardotbrush", "Procreate للأزياء والتصميم الرقمي — الأفضل لـ iPad", "مجاني"], ["Teela Cunningham", "https://www.youtube.com/@teelac", "رسم الأزياء في Procreate، Fashion Illustration كامل", "مجاني"], ["Crafty Gemini", "https://www.youtube.com/@CraftyGeminiCreates", "مشاريع خياطة مرحة، مناسبة للمبتدئات جداً", "مجاني"], ["DIY Stitching", "https://www.youtube.com/@diystitching", "دروس خياطة مبسطة خطوة بخطوة", "مجاني"]];
+const PRL=[["Skillshare — Fashion Design", "https://www.skillshare.com/en/browse/fashion-design", "آلاف الكورسات في تصميم الأزياء — اشتراك شهري ~١٦٥ ريال قطري", "مدفوع"], ["Udemy — Sewing & Fashion", "https://www.udemy.com/courses/design/fashion-design/", "كورسات بسعر ثابت مع شهادة معتمدة", "مدفوع"], ["Craftsy / Bluprint", "https://www.craftsy.com", "كورسات خياطة احترافية من أساتذة معتمدين", "مدفوع"], ["Coursera — Fashion Design", "https://www.coursera.org/search?query=fashion%20design", "تخصص أكاديمي من جامعات معتمدة دولياً", "مدفوع"], ["MasterClass — Fashion", "https://www.masterclass.com", "دروس من Marc Jacobs وأشهر مصممي العالم", "مدفوع"]];
+const FRL=[["Edraak — تسويق رقمي", "https://www.edraak.org/courses/", "كورس التسويق الرقمي بالعربي مجاناً مع شهادة"], ["رواد — ريادة الأعمال", "https://rowad.com.sa", "موارد وأدوات ريادة الأعمال العربية — مجاني"], ["Professor Pincushion Website", "https://www.professorpincushion.com", "دروس مجانية مرتبة من السهل للصعب"], ["Fashion Illustration Tribe", "https://www.fashionillustrationtribe.com", "أفضل موقع لرسم الأزياء من الصفر"], ["Procreate Official Handbook", "https://procreate.com/handbook", "الدليل الرسمي الكامل لـ Procreate — مجاني"], ["Meta Blueprint", "https://www.facebook.com/business/learn", "إعلانات Meta رسمياً مع شهادة — مجاني"], ["HubSpot Academy", "https://academy.hubspot.com", "كورسات تسويق مجانية مع شهادات دولية"], ["Strategyzer Canvas", "https://www.strategyzer.com/canvas", "Business Model Canvas — مجاني"]];
+const SHP=[{"name": "سوق الأسيري (سوق العسيري)", "area": "الدوحة — بالقرب من سوق واقف، شارع جراند حمد", "desc": "أشهر سوق للأقمشة في قطر. الطابق الأول مليء بمحلات الأقمشة. مكيّف ومنظم. حاولي التفاوض!", "what": "قطن، حرير، شيفون، عبايات، دانتيل", "price": "٥–٤٠ ريال/متر", "hours": "٨:٣٠ص–١ظ، ٤م–٩م (الجمعة مغلق)", "tip": "احضري مبكراً لإيجاد مكان للسيارة — الازدحام عصراً"}, {"name": "سوق الديرة (سوق الدِّيرة)", "area": "الدوحة — بجانب سوق واقف، شارع جراند حمد", "desc": "مميز لأقمشة السهرات والمناسبات. أقمشة باكستانية وهندية عالية الجودة.", "what": "أقمشة سهرات، هندية، باكستانية، زهور", "price": "٢٠–٨٠ ريال/متر", "hours": "٨ص–١ظ، ٤م–١٠م", "tip": "الأسعار غير محددة — تفاوضي بثقة"}, {"name": "Bombay Silk — طريق سلوى", "area": "الدوحة — شارع سلوى، مقابل KFC والمحطة", "desc": "متخصص بالأقمشة الهندية الفاخرة والحرير. جودة عالية وأسعار مناسبة.", "what": "حرير طبيعي، ساتان، أقمشة هندية راقية", "price": "٣٠–١٥٠ ريال/متر", "hours": "٩ص–١٢ظ، ٤م–١٠م", "tip": "الأفضل للعبايات الفاخرة والمناسبات"}, {"name": "محل آسيا للأقمشة — سوق واقف", "area": "الدوحة — داخل سوق واقف", "desc": "محل شهير داخل سوق واقف بأسعار تنافسية. موقع سياحي مريح وسهل الوصول.", "what": "أقمشة متنوعة، مخاوير، أقمشة يومية", "price": "١٥–٦٠ ريال/متر", "hours": "٩ص–١٢ظ، ٤م–١٢م", "tip": "قريب من وسط الدوحة — مثالي للزيارة الأولى"}, {"name": "K Dragon Mart Qatar", "area": "الدوحة — شارع بروا التجاري (Barwa Commercial Avenue)", "desc": "متجر ضخم متعدد الأقسام يشمل أقمشة وملابس بأسعار جملة ممتازة.", "what": "أقمشة بالجملة، لوازم خياطة، دانتيل", "price": "٨–٣٥ ريال/متر", "hours": "٩ص–١ظ، ٤م–١٠م", "tip": "مناسب للشراء بكميات للمشاريع التجارية"}, {"name": "FABRIC HOUSE — الوكرة", "area": "الوكرة — خط مسيعيد", "desc": "محل أقمشة منظم في الوكرة. تشكيلة متنوعة وخدمة جيدة.", "what": "أقمشة عبايات، قطن، جيرسيه", "price": "١٠–٥٠ ريال/متر", "hours": "٩ص–١٢ظ، ٤م–١٠م", "tip": "خيار ممتاز لسكان جنوب الدوحة والوكرة"}, {"name": "Singer Qatar — مكينات الخياطة", "area": "عدة فروع في الدوحة والمراكز التجارية", "desc": "الوكيل الرسمي لـ Singer في قطر. بيع وصيانة مكينات الخياطة وجميع اللوازم.", "what": "مكينات خياطة، إبر، خيوط، ملحقات", "price": "مكينات مبتدئة: ٤٠٠–٨٠٠ ريال", "hours": "٩ص–١٢ظ، ٤م–١٠م", "tip": "اطلبي ضمان وكيل رسمي عند الشراء"}, {"name": "Ikea Qatar — قسم الخياطة", "area": "الدوحة — طريق سلوى", "desc": "قماش ومستلزمات خياطة بأسعار ثابتة وجودة جيدة للمشاريع المنزلية.", "what": "أقمشة بسيطة، دبابيس، مقص، خيوط", "price": "٩–٣٥ ريال/متر", "hours": "١٠ص–١٢م (يومياً)", "tip": "مناسب للمشاريع المنزلية البسيطة"}];
+const LWS={"title": "قوانين وإجراءات فتح محل عبايات في قطر", "ref_law": "قانون رقم (27) لسنة 2006 — التجارة القطري | قانون رقم (5) لسنة 2015 — المحال التجارية", "steps": [["١", "تسجيل الاسم التجاري", "وزارة التجارة والصناعة (moci.gov.qa) — إلكترونياً. تأكدي أن الاسم غير محجوز. الرسوم: ~٢٠٠ ريال"], ["٢", "السجل التجاري", "إلزامي لأي نشاط. الرسوم السنوية: ٥٠٠ ريال للمحلات، ٣٠٠ ريال للعمل من المنزل"], ["٣", "الترخيص التجاري", "يُصدر من وزارة التجارة. العمل بدونه غير قانوني — غرامات وإغلاق"], ["٤", "ترخيص البلدية", "مطلوب لأي محل — يتحقق من مطابقة المكان للاشتراطات الصحية والأمنية"], ["٥", "للأجانب — شريك قطري", "غير القطريين يحتاجون شريكاً قطرياً أو التسجيل عبر قوانين الاستثمار الأجنبي الجديدة"], ["٦", "التجارة الإلكترونية", "محل الإنستغرام يحتاج ترخيص تجارة إلكترونية — قانون رقم (14) لسنة 2014"], ["٧", "التجديد السنوي", "إلزامي عبر بوابة وزارة التجارة الإلكترونية"]], "costs_fixed": [["محل صغير ٢٠–٣٠ م² في منطقة سكنية", "٣,٠٠٠–٦,٠٠٠ ريال/شهر"], ["محل في مول متوسط", "٨,٠٠٠–٢٠,٠٠٠ ريال/شهر"], ["محل في The Pearl أو مول فاخر", "٢٠,٠٠٠–٩٠,٠٠٠ ريال/شهر"], ["مشروع من المنزل (بدون إيجار)", "صفر إيجار + ٣٠٠ ريال ترخيص منزلي"], ["راتب موظفة مساعدة", "٢,٥٠٠–٤,٠٠٠ ريال/شهر"], ["الكهرباء والخدمات", "٥٠٠–١,٢٠٠ ريال/شهر"], ["اشتراكات تسويق رقمي", "٢٠٠–٥٠٠ ريال/شهر"]], "costs_variable": [["خامة عباية متوسطة (كريب/جورجيت)", "٤٠–٩٠ ريال للعباية"], ["خامة عباية فاخرة (حرير/شيفون)", "١٢٠–٢٥٠ ريال للعباية"], ["خياطة عباية (إذا لم تخيطي بنفسك)", "٦٠–٢٠٠ ريال"], ["تطريز يدوي أو آلي", "٥٠–٣٥٠ ريال حسب الكمية"], ["تغليف عباية (كيس + علبة)", "١٥–٣٥ ريال"], ["شحن داخل قطر", "١٥–٢٥ ريال"]], "pricing_example": {"product": "عباية يومية — كريب قطري", "cost": 220, "sell": 550, "profit_pct": 60, "break_even_units": 5}, "useful_links": [["وزارة التجارة والصناعة القطرية", "https://www.moci.gov.qa", "استخراج السجل التجاري والترخيص إلكترونياً"], ["الميزان — البوابة القانونية", "https://www.almeezan.qa", "جميع قوانين قطر — مرجع رسمي مجاني"], ["Dubizzle Qatar — محلات للإيجار", "https://www.dubizzle.qa/en/properties/commercial-for-rent/", "أسعار إيجار المحلات الحالية"], ["PropertyFinder Qatar", "https://www.propertyfinder.qa/en/commercial-rent/", "بحث عن محلات تجارية مع أسعار حقيقية"], ["Saakin Qatar", "https://www.saakin.qa/rent/shops-for-rent", "دليل استئجار المحلات في قطر"]]};
+const PM={1:{n:'المرحلة الأولى — الحرفة',c:'#3730A3',bg:'#EEF2FF',wks:[1,2,3,4]},2:{n:'المرحلة الثانية — التصميم',c:'#831843',bg:'#FDF2F8',wks:[5,6,7,8]},3:{n:'المرحلة الثالثة — التسويق',c:'#9A3412',bg:'#FFF7ED',wks:[9,10,11]},4:{n:'المرحلة الرابعة — الجدوى',c:'#065F46',bg:'#ECFDF5',wks:[12]}};
+const SKM={'معرفة الخامات':[1],'تقنيات الخياطة':[2],'رسم الأزياء':[3,5],'الباترون':[4],'Procreate والتصميم':[6,7,8],'التسويق والأعمال':[9,10,11,12]};
+
+let ST=JSON.parse(localStorage.getItem('atelier_v3')||'{}');
+const gs=i=>ST[i]||{theory:false,practical:false,grade:null};
+const saveS=()=>localStorage.setItem('atelier_v3',JSON.stringify(ST));
+const doneN=()=>Object.values(ST).filter(s=>s.theory&&s.practical).length;
+const avgG=()=>{let g=Object.values(ST).filter(s=>s.grade!==null).map(s=>s.grade);return g.length?Math.round(g.reduce((a,b)=>a+b,0)/g.length):null;};
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);};
+
+function gp(id,btn){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nt').forEach(b=>b.classList.remove('on'));
+  document.getElementById('pg-'+id).classList.add('on');
+  if(btn)btn.classList.add('on');
+  updAll();window.scrollTo(0,0);
+}
+function updAll(){
+  const done=doneN(),tot=WKS.length,pct=Math.round(done/tot*100),ag=avgG();
+  document.getElementById('npct').textContent=pct+'%';
+  const hp=document.getElementById('hpct'),hb=document.getElementById('hbar'),hd=document.getElementById('hdet');
+  if(hp){hp.textContent=pct+'%';hb.style.width=pct+'%';hd.textContent=done+' من '+tot+' درس مكتمل · معدل: '+(ag!==null?ag+'/١٠٠':'—');}
+  const cf=document.getElementById('cfg');
+  if(cf){cf.style.strokeDashoffset=502-(502*pct/100);document.getElementById('cpct').textContent=pct+'%';document.getElementById('cdone').textContent=done+'/'+tot+' درس';document.getElementById('avgtxt').textContent=ag!==null?'معدل الدرجات: '+ag+'/١٠٠':'لم تُدخلي درجات بعد';}
+  updSkills();updWPG();updPSC();
+}
+function updSkills(){const el=document.getElementById('skbars');if(!el)return;el.innerHTML='';Object.entries(SKM).forEach(([sk,wks])=>{const d=wks.filter(w=>{const s=gs(w-1);return s.theory&&s.practical}).length,p=Math.round(d/wks.length*100);el.innerHTML+=`<div class="skrow"><div class="sknm">${sk}</div><div class="skb"><div class="skf" style="width:${p}%"></div></div></div>`;});}
+function updWPG(){const el=document.getElementById('wpgrid');if(!el)return;el.innerHTML='';WKS.forEach((w,i)=>{const s=gs(i),d=s.theory&&s.practical;el.innerHTML+=`<div class="wpc${d?' done':''}"><div class="wpc-n">أسبوع ${w.week}</div><div class="wpc-t">${w.title.split('—')[0].trim()}</div>${d?'<div style="font-size:18px">✅</div>':'<div style="font-size:18px;opacity:.2">◯</div>'}${s.grade!==null?`<div class="wpc-g">${s.grade}/١٠٠</div>`:''}</div>`;});}
+function updPSC(){const el=document.getElementById('pscards');if(!el)return;el.innerHTML='';Object.entries(PM).forEach(([p,m])=>{const d=m.wks.filter(w=>{const s=gs(w-1);return s.theory&&s.practical}).length,p2=Math.round(d/m.wks.length*100);el.innerHTML+=`<div class="pscard" style="background:${m.bg};border-color:${m.c}33"><div style="font-size:11px;font-weight:700;color:${m.c};margin-bottom:.35rem">${m.n}</div><div class="pbo" style="margin-bottom:.35rem"><div class="pbi" style="width:${p2}%"></div></div><div style="font-size:11px;color:var(--muted)">${d}/${m.wks.length} دروس</div></div>`});}
+function buildPhasesOv(){const el=document.getElementById('phases-ov');if(!el)return;el.innerHTML='';Object.entries(PM).forEach(([p,m])=>{el.innerHTML+=`<div style="display:flex;align-items:center;gap:9px;padding:.55rem 0;border-bottom:.5px solid var(--div);cursor:pointer" onclick="gp('courses',document.querySelectorAll('.nt')[1]);setTimeout(()=>{document.querySelectorAll('.pb').forEach(b=>b.classList.remove('on'));const b=document.querySelector('.pb[data-ph=\'${p}\']');if(b){b.classList.add('on');fltWks(${p},b);}},50)"><div style="width:9px;height:9px;border-radius:50%;background:${m.c};flex-shrink:0"></div><div style="flex:1;font-size:13px;font-weight:500">${m.n}</div><div style="font-size:11px;color:var(--muted)">${m.wks.length} أسابيع ←</div></div>`;});}
+
+function buildCourses(){
+  const pf=document.getElementById('pf');
+  pf.innerHTML='<button class="pb on" data-ph="0" onclick="fltWks(0,this)">الكل</button>';
+  Object.entries(PM).forEach(([p,m])=>{pf.innerHTML+=`<button class="pb" data-ph="${p}" onclick="fltWks(${p},this)">${m.n.split('—')[1]?.trim()||m.n}</button>`;});
+  const c=document.getElementById('wc');c.innerHTML='';
+  WKS.forEach((wk,i)=>{
+    const ph=PM[wk.phase];const div=document.createElement('div');
+    div.className='wk';div.dataset.phase=wk.phase;div.id='wc'+i;
+    div.innerHTML=`<div class="wkhd" onclick="togWk(${i})"><div class="wknum">${wk.week}</div><div class="wkinf"><div class="wktit">${wk.title}</div><div class="wksub">${wk.subtitle}</div></div><div class="wkrt"><span class="ptag" style="background:${ph.bg};color:${ph.c}">${wk.phase_name.split('—')[0].trim()}</span><span class="gbadge" id="gb${i}"></span><span class="wkch">▾</span></div></div>
+    <div class="wkbody" id="wb${i}"><div class="wttabs"><button class="wt on" onclick="swT(${i},'th',this)">📖 النظري</button><button class="wt" onclick="swT(${i},'vid',this)">▶ الفيديو</button><button class="wt" onclick="swT(${i},'pr',this)">🔨 العملي</button><button class="wt" onclick="swT(${i},'res',this)">🌐 المصادر</button></div>
+    <div class="wp on" id="wp${i}th">${bTh(wk,i)}</div><div class="wp" id="wp${i}vid">${bVid(wk,i)}</div><div class="wp" id="wp${i}pr">${bPr(wk,i)}</div><div class="wp" id="wp${i}res">${bRes(wk,i)}</div></div>`;
+    c.appendChild(div);
+  });syncCards();
+}
+function bTh(wk,i){
+  let h='';
+  wk.theory.trim().split('\n').forEach(l=>{
+    l=l.trim();if(!l){h+='<div style="height:5px"></div>';return;}
+    if(l.startsWith('═')){const t=l.replace(/═/g,'').trim();if(t)h+=`<div class="thh">${t}</div>`;return;}
+    if(/^[①②③④⑤⑥⑦⑧•◆—]/.test(l))h+=`<div class="thb">${l}</div>`;
+    else h+=`<p class="thp">${l}</p>`;
+  });
+  h+=`<div style="background:#FEF2F2;border:.5px solid #FECACA;border-radius:var(--rm);padding:.65rem 1rem;margin:.875rem 0"><div style="font-size:11px;font-weight:700;color:#DC2626;margin-bottom:3px">▶ ${wk.video_title}</div><div style="font-size:11px;color:var(--muted)">اضغطي تبويب الفيديو لمشاهدته</div></div>`;
+  h+=bChk(i);return h;
+}
+function bVid(wk,i){return `<div><div style="font-size:13px;font-weight:700;margin-bottom:.45rem">${wk.video_title}</div><div class="vw"><div class="vph" id="vph${i}" onclick="lVid(${i})"><div class="vpb">▶</div><div class="vtxt">${wk.video_title}</div><button class="vlb">▶ شاهدي الفيديو</button></div><iframe id="vif${i}" src="" style="display:none;width:100%;height:100%;border:none" allowfullscreen loading="lazy"></iframe></div><div style="font-size:11px;color:var(--muted);margin-top:.35rem">يُفتح من يوتيوب — يحتاج اتصال إنترنت</div></div>`;}
+function lVid(i){document.getElementById('vph'+i).style.display='none';const f=document.getElementById('vif'+i);f.src=WKS[i].video+'?autoplay=1&rel=0';f.style.display='block';}
+function bPr(wk,i){
+  let h=`<div style="background:var(--cream);border-radius:var(--rm);padding:.75rem;margin-bottom:.875rem;border:.5px solid var(--div)"><div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:.35rem">🔍 صورة توضيحية — ابحثي على Pinterest أو Google عن:</div><div style="font-size:12px;font-weight:700;color:var(--gold-d);direction:ltr;text-align:left">"${wk.image_prompt}"</div></div>`;
+  wk.practical.trim().split('\n').forEach(l=>{l=l.trim();if(!l){h+='<div style="height:4px"></div>';return;}if(/^[①②③④⑤⑥⑦⑧•◆—]/.test(l)||/^\d+\./.test(l))h+=`<div class="thb">${l}</div>`;else h+=`<p class="thp" style="font-weight:600">${l}</p>`;});
+  h+=bChk(i);return h;
+}
+function bChk(i){const s=gs(i);return `<div class="ab"><div class="abh">✅ تتبع الإنجاز</div><div class="cr" onclick="togChk(${i},'theory')"><div class="cb${s.theory?' checked':''}" id="cb${i}th"></div><span class="cl">انتهيت من الجزء النظري</span></div><div class="cr" onclick="togChk(${i},'practical')"><div class="cb${s.practical?' checked':''}" id="cb${i}pr"></div><span class="cl">انتهيت من الجزء العملي</span></div><div class="gs"><div class="gl">درجة العمل العملي</div><div class="gir"><input type="number" class="gi" id="gr${i}" value="${s.grade!==null?s.grade:''}" min="0" max="100" placeholder="٠"><span class="gsuf">/ ١٠٠</span><button class="sgb" onclick="saveGr(${i})">حفظ</button></div></div></div>`;}
+function bRes(wk,i){
+  let h='<div>';
+  if(wk.resources&&wk.resources.length){wk.resources.forEach(([n,u,d])=>{h+=`<a href="${u}" target="_blank" class="rc free"><div class="rtag"><span class="fbadge">✅ مجاني</span></div><div class="rn">${n}</div><div class="rd">${d}</div><div class="ru">${u}</div></a>`;});}
+  h+=`<a href="https://youtube.com/results?search_query=${encodeURIComponent(wk.title+' تعليم')}" target="_blank" class="rc free" style="margin-top:.5rem"><div class="rtag"><span class="fbadge">✅ مجاني</span>يوتيوب</div><div class="rn">بحث: ${wk.title}</div><div class="rd">فيديوهات إضافية لهذا الموضوع</div></a></div>`;
+  return h;
+}
+function togWk(i){const c=document.getElementById('wc'+i),isO=c.classList.contains('open');document.querySelectorAll('.wk').forEach(x=>x.classList.remove('open'));if(!isO)c.classList.add('open');}
+function swT(i,tab,btn){['th','vid','pr','res'].forEach(t=>{const e=document.getElementById('wp'+i+t);if(e)e.classList.toggle('on',t===tab);});btn.parentElement.querySelectorAll('.wt').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+function togChk(i,tp){if(!ST[i])ST[i]={theory:false,practical:false,grade:null};ST[i][tp]=!ST[i][tp];saveS();document.getElementById('cb'+i+(tp==='theory'?'th':'pr')).classList.toggle('checked',ST[i][tp]);const s=gs(i);document.getElementById('wc'+i).classList.toggle('completed',s.theory&&s.practical);updAll();if(s.theory&&s.practical)toast('🎉 أحسنتِ! اكتمل الدرس '+WKS[i].week);}
+function saveGr(i){const v=parseInt(document.getElementById('gr'+i).value);if(isNaN(v)||v<0||v>100){toast('الدرجة بين ٠ و١٠٠');return;}if(!ST[i])ST[i]={theory:false,practical:false,grade:null};ST[i].grade=v;saveS();const b=document.getElementById('gb'+i);b.textContent=v+'/١٠٠';document.getElementById('wc'+i).classList.add('graded');updAll();toast('✅ الدرجة: '+v+'/١٠٠');}
+function fltWks(ph,btn){document.querySelectorAll('.pb').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');document.querySelectorAll('.wk').forEach(c=>{c.style.display=(ph==0||c.dataset.phase==ph)?'block':'none';});}
+function syncCards(){WKS.forEach((w,i)=>{const s=gs(i),c=document.getElementById('wc'+i);if(!c)return;c.classList.toggle('completed',s.theory&&s.practical);c.classList.toggle('graded',s.grade!==null);const b=document.getElementById('gb'+i);if(b&&s.grade!==null)b.textContent=s.grade+'/١٠٠';['th','pr'].forEach((t,ti)=>{const e=document.getElementById('cb'+i+t);if(e)e.classList.toggle('checked',!!s[ti===0?'theory':'practical']);});const gi=document.getElementById('gr'+i);if(gi&&s.grade!==null)gi.value=s.grade;});}
+function resetAll(){if(confirm('مسح كل تقدمك؟')){ST={};saveS();buildCourses();updAll();toast('تم الإعادة');}}
+
+function buildRes(){
+  const yt=document.getElementById('ytlist'),fl=document.getElementById('freelist'),pl=document.getElementById('paidlist');
+  if(!yt)return;
+  yt.innerHTML='';YTL.forEach(([n,u,d])=>{yt.innerHTML+=`<a href="${u}" target="_blank" class="rc free"><div class="rtag"><span class="fbadge">✅ مجاني</span>يوتيوب</div><div class="rn">${n}</div><div class="rd">${d}</div><div class="ru">${u}</div></a>`;});
+  fl.innerHTML='';FRL.forEach(([n,u,d])=>{fl.innerHTML+=`<a href="${u}" target="_blank" class="rc free"><div class="rtag"><span class="fbadge">✅ مجاني</span>موقع</div><div class="rn">${n}</div><div class="rd">${d}</div><div class="ru">${u}</div></a>`;});
+  pl.innerHTML='';PRL.forEach(([n,u,d])=>{pl.innerHTML+=`<a href="${u}" target="_blank" class="rc paid"><div class="rtag"><span class="pbadge">💳 مدفوع</span>منصة</div><div class="rn">${n}</div><div class="rd">${d}</div><div class="ru">${u}</div></a>`;});
+}
+
+function buildQatar(){
+  const sh=document.getElementById('qt-shops');
+  sh.innerHTML=`<div style="background:var(--gold-ll);border:.5px solid var(--gold);border-radius:var(--rm);padding:.875rem;margin-bottom:1rem"><div style="font-size:13px;font-weight:700;color:var(--gold-d);margin-bottom:.25rem">🗺️ أفضل أماكن شراء الأقمشة وأدوات الخياطة في الدوحة</div><div style="font-size:11.5px;color:var(--ink2)">مُحدَّث ٢٠٢٥ · الأسعار تقريبية وقابلة للتفاوض</div></div>`;
+  SHP.forEach(s=>{sh.innerHTML+=`<div class="shcard"><div class="shnm">${s.name}</div><div class="shar">📍 ${s.area}</div><div class="shdc">${s.desc}</div><div class="shtgs"><span class="shtg" style="background:#DCFCE7;color:#166534">🧵 ${s.what}</span><span class="shtg" style="background:#FEF3C7;color:#92400E">💰 ${s.price}</span></div><div class="shmeta"><div><strong>⏰ ساعات العمل:</strong><br>${s.hours}</div><div><strong>💡 نصيحة:</strong><br>${s.tip}</div></div></div>`;});
+
+  const lw=document.getElementById('qt-laws');
+  lw.innerHTML=`<div style="background:var(--gold-ll);border:.5px solid var(--gold);border-radius:var(--rm);padding:.875rem;margin-bottom:1rem"><div style="font-size:13px;font-weight:700;color:var(--gold-d);margin-bottom:.25rem">⚖️ ${LWS.title}</div><div style="font-size:11px;color:var(--muted)">${LWS.ref_law}</div></div>`;
+  LWS.steps.forEach(([n,t,d])=>{lw.innerHTML+=`<div class="lwstep"><div class="lwnum">${n}</div><div class="lwcont"><h4>${t}</h4><p>${d}</p></div></div>`;});
+  lw.innerHTML+=`<div style="margin-top:1.1rem"><div style="font-size:13px;font-weight:700;margin-bottom:.65rem">🔗 روابط رسمية</div>`;
+  LWS.useful_links.forEach(([n,u,d])=>{lw.innerHTML+=`<a href="${u}" target="_blank" class="rc free"><div class="rn">${n}</div><div class="rd">${d}</div><div class="ru">${u}</div></a>`;});
+  lw.innerHTML+='</div>';
+
+  const cs=document.getElementById('qt-costs');
+  let r1=LWS.costs_fixed.map(([b,c])=>`<tr><td>${b}</td><td style="font-weight:700;color:var(--gold-d)">${c}</td></tr>`).join('');
+  let r2=LWS.costs_variable.map(([b,c])=>`<tr><td>${b}</td><td style="font-weight:700;color:var(--gold-d)">${c}</td></tr>`).join('');
+  const ex=LWS.pricing_example;
+  cs.innerHTML=`<div style="background:var(--wh);border:.5px solid var(--div);border-radius:var(--r);padding:1.1rem;margin-bottom:.875rem;box-shadow:var(--sh)"><div style="font-size:14px;font-weight:700;margin-bottom:.65rem">📊 التكاليف الثابتة الشهرية</div><table class="costtbl"><thead><tr><th>البند</th><th>التكلفة</th></tr></thead><tbody>${r1}</tbody></table></div><div style="background:var(--wh);border:.5px solid var(--div);border-radius:var(--r);padding:1.1rem;margin-bottom:.875rem;box-shadow:var(--sh)"><div style="font-size:14px;font-weight:700;margin-bottom:.65rem">📦 تكاليف الإنتاج</div><table class="costtbl"><thead><tr><th>البند</th><th>التكلفة</th></tr></thead><tbody>${r2}</tbody></table></div><div style="background:var(--gold-ll);border:.5px solid var(--gold);border-radius:var(--r);padding:1.1rem"><div style="font-size:14px;font-weight:700;color:var(--gold-d);margin-bottom:.65rem">🧮 مثال تسعير عملي</div><div style="font-size:13px;color:var(--ink2);line-height:1.9"><strong>المنتج:</strong> ${ex.product}<br><strong>تكلفة الإنتاج:</strong> ${ex.cost} ريال<br><strong>سعر البيع:</strong> ${ex.sell} ريال (×${(ex.sell/ex.cost).toFixed(1)})<br><strong>هامش الربح:</strong> ${ex.profit_pct}٪<br><strong>نقطة التعادل:</strong> ~${ex.break_even_units} عبايات/شهر (مشروع منزلي)</div></div>`;
+}
+
+function qTab(tab,btn){document.querySelectorAll('#pg-qatar .pb').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');['shops','laws','costs'].forEach(t=>{const e=document.getElementById('qt-'+t);if(e)e.style.display=t===tab?'block':'none';});}
+
+buildCourses();buildRes();buildQatar();buildPhasesOv();updAll();
+</script>
+</body></html>
